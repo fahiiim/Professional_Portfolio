@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
+import BrandIcon from '../../components/BrandIcon';
 import {
   Activity,
-  ArrowUpRight,
   BookOpen,
   CheckCircle2,
   Code2,
@@ -175,10 +175,10 @@ const OpenSourceSection = ({ id = 'open-source' }) => {
               <p className="text-sm font-semibold uppercase tracking-[0.35em] text-[var(--matcha-700)]">
                 Open source portfolio
               </p>
-              <h2 className="whitespace-nowrap text-[clamp(1.45rem,5vw,2.25rem)] font-bold leading-tight">
+              <h2 className="text-3xl font-bold leading-tight">
                 Open Source Contribution
               </h2>
-              <p className="max-w-3xl text-[15px] leading-7 text-gray-600">
+              <p className="max-w-3xl text-base leading-7 text-gray-600">
                 A collection of original open-source AI frameworks, neural architectures, technical handbooks, and developer tools built to advance edge intelligence and make complex engineering accessible.
               </p>
             </header>
@@ -190,11 +190,10 @@ const OpenSourceSection = ({ id = 'open-source' }) => {
               {/* 2. TypoFormer Card (Full Width, Right Under NeuroGebra) */}
               <TypoFormerCard onOpenArch={() => setIsArchOpen(true)} />
 
-              {/* 3. FastAPI Handbook Card */}
-              <FastApiHandbookCard />
-
-              {/* 4. Kubernetes Handbook Card */}
-              <KubernetesHandbookCard onOpen={() => setIsPdfOpen(true)} />
+              <div className="handbook-grid">
+                <FastApiHandbookCard />
+                <KubernetesHandbookCard onOpen={() => setIsPdfOpen(true)} />
+              </div>
             </div>
           </div>
         </div>
@@ -299,19 +298,19 @@ const NeuroGebraCard = () => (
           <span>Open-source framework</span>
         </div>
         <h3 className="mt-4 text-2xl font-bold sm:text-3xl">NeuroGebra</h3>
-        <p className="mt-4 text-[15px] leading-7 text-gray-600">
+        <p className="mt-4 text-base leading-7 text-gray-600">
           A Python-native symbolic-neural framework that connects mathematical expressions, numerical execution, transparent training and diagnostics in one learning-friendly toolkit.
         </p>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
-            ['9,000+', 'Global users'],
+            ['12,000+', 'Global users'],
             ['285', 'Expressions'],
             ['100+', 'Datasets'],
             ['10', 'Domains'],
           ].map(([value, label]) => (
             <div key={label} className="portfolio-card rounded-none border px-3 py-3 text-center">
               <p className="text-lg font-bold text-[var(--matcha-800)]">{value}</p>
-              <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--matcha-700)]">{label}</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--matcha-700)]">{label}</p>
             </div>
           ))}
         </div>
@@ -362,7 +361,7 @@ const NeuroGebraCard = () => (
 const TypoFormerCard = ({ onOpenArch }) => (
   <article className="portfolio-card overflow-hidden rounded-none border shadow-sm lg:col-span-2">
     {/* Top Accent Gradient Bar */}
-    <div className="h-1.5 w-full bg-gradient-to-r from-[var(--matcha-600)] via-[var(--matcha-400)] to-[var(--matcha-200)]" />
+
 
     <div className="grid items-center gap-8 bg-[var(--matcha-50)]/70 p-6 sm:p-8 lg:grid-cols-[1.1fr_0.9fr]">
       <div>
@@ -377,7 +376,7 @@ const TypoFormerCard = ({ onOpenArch }) => (
           TypoFormer
         </h3>
 
-        <p className="mt-3 text-[15px] leading-7 text-gray-700 font-medium">
+        <p className="mt-3 text-base leading-7 text-gray-700 font-medium">
           An original character-aware hybrid Transformer built for real-time typing assistance, combining next-word autocomplete with non-autoregressive typo and grammar correction in a unified neural architecture.
         </p>
 
@@ -391,7 +390,7 @@ const TypoFormerCard = ({ onOpenArch }) => (
           ].map(([value, label]) => (
             <div key={label} className="portfolio-card rounded-none border px-3 py-3 text-center">
               <p className="text-lg font-bold text-[var(--matcha-800)]">{value}</p>
-              <p className="mt-1 text-[10px] font-semibold uppercase tracking-wide text-[var(--matcha-700)]">{label}</p>
+              <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--matcha-700)]">{label}</p>
             </div>
           ))}
         </div>
@@ -494,91 +493,77 @@ const TypoFormerCard = ({ onOpenArch }) => (
 );
 
 const FastApiHandbookCard = () => (
-  <article className="portfolio-card flex h-full flex-col rounded-none border p-6 shadow-sm sm:p-8">
-    <div className="flex items-start justify-between gap-4">
-      <div className="flex h-12 w-12 items-center justify-center rounded-none bg-[var(--matcha-800)] text-[var(--matcha-100)]">
-        <Code2 className="h-6 w-6" aria-hidden="true" />
-      </div>
-      <span className="rounded-full bg-[var(--matcha-50)] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--matcha-700)]">Backend handbook</span>
+  <article className="portfolio-card handbook-card">
+    <div className="handbook-card-header">
+      <span className="handbook-brand handbook-brand--fastapi"><BrandIcon name="FastAPI" size={28} /></span>
+      <span className="handbook-category">Backend handbook</span>
     </div>
-    <h3 className="mt-6 text-2xl font-bold">FastAPI Is All You Need for Backend Development</h3>
-    <p className="mt-4 text-sm leading-6 text-gray-600">
-      A production-focused guide for building reliable Python services, from API foundations and data access to security, testing, deployment and AI backends.
-    </p>
-    <ul className="mt-6 space-y-3 border-t border-[var(--matcha-100)] pt-5">
-      {fastApiTopics.map((topic) => (
-        <li key={topic} className="flex items-start gap-2.5 text-sm text-gray-700">
-          <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-[var(--matcha-600)]" aria-hidden="true" />
-          <span>{topic}</span>
-        </li>
-      ))}
-    </ul>
-    <a
-      href="https://github.com/fahiiim/FastAPI-is-All-You-Need-for-Backend-Development"
-      target="_blank"
-      rel="noreferrer"
-      className="mt-auto inline-flex items-center justify-between gap-3 rounded-none border border-[var(--matcha-300)] bg-[var(--matcha-50)] px-4 py-3 text-sm font-semibold text-[var(--matcha-800)] transition hover:border-[var(--matcha-600)] hover:bg-[var(--matcha-100)]"
-    >
-      <span>Explore the repository</span>
-      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-    </a>
+    <div className="handbook-intro">
+      <h3>FastAPI Is All You Need<br className="handbook-title-break" /> for Backend Development</h3>
+      <p>A production-focused guide for building reliable Python services, from API foundations and data access to security, testing, deployment and AI backends.</p>
+    </div>
+    <div className="handbook-content">
+      <p className="handbook-topics-label">Inside the handbook</p>
+      <ul className="handbook-topics">
+        {fastApiTopics.map((topic) => (
+          <li key={topic}><CheckCircle2 aria-hidden="true" /><span>{topic}</span></li>
+        ))}
+      </ul>
+    </div>
+    <div className="handbook-footer">
+      <a
+        href="https://github.com/fahiiim/FastAPI-is-All-You-Need-for-Backend-Development"
+        target="_blank"
+        rel="noreferrer"
+        className="classic-button classic-button--outline"
+      >
+        <BrandIcon name="GitHub" size={16} />
+        Explore the repository
+        <ExternalLink size={14} aria-hidden="true" />
+      </a>
+    </div>
   </article>
 );
 
 const KubernetesHandbookCard = ({ onOpen }) => (
-  <article className="portfolio-card grid gap-6 rounded-none border p-6 shadow-sm sm:p-8 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:items-start">
-    <button
-      type="button"
-      onClick={onOpen}
-      className="group relative mx-auto block aspect-[3/4] w-full max-w-[18rem] min-w-0 overflow-hidden rounded-none border border-[var(--matcha-200)] bg-[var(--matcha-50)] p-3 text-left shadow-sm transition hover:-translate-y-1 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[var(--matcha-500)] focus:ring-offset-2"
-      aria-label="Open The Kubernetes Handbook PDF"
-    >
-      <img src={publicAsset('kubernetes-handbook-cover.png')} alt="The Kubernetes Handbook cover" className="mx-auto block h-full w-full min-w-0 object-contain object-top transition duration-300 group-hover:scale-[1.02]" />
-      <span className="absolute bottom-5 left-5 inline-flex items-center gap-2 rounded-full bg-[var(--matcha-800)]/95 px-3 py-2 text-xs font-semibold text-white">
-        <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-        Click to read full PDF
-      </span>
-    </button>
-    <div className="flex min-w-0 flex-col lg:min-h-[24rem]">
-      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.25em] text-[var(--matcha-700)]">
-        <BookOpen className="h-4 w-4" aria-hidden="true" />
-        <span>DevOps handbook</span>
+  <article className="portfolio-card handbook-card">
+    <div className="handbook-card-header">
+      <span className="handbook-brand handbook-brand--kubernetes"><BrandIcon name="Kubernetes" size={28} /></span>
+      <span className="handbook-category">DevOps handbook</span>
+    </div>
+    <div className="handbook-intro">
+      <h3>The Kubernetes Handbook</h3>
+      <p>A practical, beginner-to-advanced guide covering containers, architecture, workloads, networking, security, observability and production delivery.</p>
+    </div>
+    <div className="handbook-content handbook-content--with-cover">
+      <button type="button" onClick={onOpen} className="handbook-cover" aria-label="Open The Kubernetes Handbook PDF">
+        <img src={publicAsset('kubernetes-handbook-cover.png')} alt="The Kubernetes Handbook cover" loading="lazy" />
+        <span><Maximize2 size={12} aria-hidden="true" />Read PDF</span>
+      </button>
+      <div className="handbook-topic-column">
+        <p className="handbook-topics-label">Inside the handbook</p>
+        <ul className="handbook-topics">
+          {['Containers & workloads', 'Networking & storage', 'Security & observability', 'Helm, GitOps & CI/CD'].map((topic) => (
+            <li key={topic}><CheckCircle2 aria-hidden="true" /><span>{topic}</span></li>
+          ))}
+        </ul>
       </div>
-      <h3 className="mt-4 text-2xl font-bold">The Kubernetes Handbook</h3>
-      <p className="mt-4 text-sm leading-6 text-gray-600">
-        A practical, beginner-to-advanced guide covering containers, architecture, workloads, networking, security, observability and production delivery.
-      </p>
-      <div className="mt-6 grid gap-3 border-t border-[var(--matcha-100)] pt-5 sm:grid-cols-2">
-        {['Containers & workloads', 'Networking & storage', 'Security & observability', 'Helm, GitOps & CI/CD'].map((topic) => (
-          <div key={topic} className="flex items-center gap-2 text-sm text-gray-700">
-            <CheckCircle2 className="h-4 w-4 flex-none text-[var(--matcha-600)]" aria-hidden="true" />
-            <span>{topic}</span>
-          </div>
-        ))}
-      </div>
-      <div className="mt-auto flex flex-wrap gap-3 pt-6">
-        <button
-          type="button"
-          onClick={onOpen}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--matcha-700)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[var(--matcha-800)]"
-        >
-          <FileText className="h-4 w-4" aria-hidden="true" />
-          Open inside portfolio
-        </button>
-        <a
-          href="https://github.com/fahiiim/Kubernetes-handbook/blob/main/main.pdf"
-          target="_blank"
-          rel="noreferrer"
-          className="inline-flex items-center gap-2 rounded-xl border border-[var(--matcha-300)] px-4 py-3 text-sm font-semibold text-[var(--matcha-800)] transition hover:bg-[var(--matcha-50)]"
-        >
-          GitHub source
-          <ExternalLink className="h-4 w-4" aria-hidden="true" />
-        </a>
-      </div>
+    </div>
+    <div className="handbook-footer">
+      <button type="button" onClick={onOpen} className="classic-button classic-button--primary">
+        <FileText size={16} aria-hidden="true" />Read the handbook
+      </button>
+      <a
+        href="https://github.com/fahiiim/Kubernetes-handbook/blob/main/main.pdf"
+        target="_blank"
+        rel="noreferrer"
+        className="classic-button classic-button--outline"
+      >
+        <BrandIcon name="GitHub" size={16} />GitHub source
+      </a>
     </div>
   </article>
 );
-
 const ExternalResourceLink = ({ label, href }) => (
   <a
     href={href}
