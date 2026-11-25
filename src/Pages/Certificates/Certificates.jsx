@@ -8,7 +8,7 @@ import {
   X,
   Eye,
 } from 'lucide-react';
-import { SiHackerrank } from 'react-icons/si';
+import BrandIcon from '../../components/BrandIcon';
 import hackerRankCertImg from '../../assets/hackerrank-software-engineer-certificate.png';
 
 const hackerRankCertification = {
@@ -86,13 +86,13 @@ export const CertificatesSection = ({ id = 'certificates' }) => {
         <div className="space-y-12">
           {/* Header */}
           <div className="space-y-4">
-            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-gray-600">
+            <p className="eyebrow">
               Certificates
             </p>
             <h2 className="max-w-2xl text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
               Continuous learning in modern AI tooling
             </h2>
-            <p className="max-w-2xl text-sm text-gray-600 sm:text-[15px]">
+            <p className="max-w-2xl text-sm text-gray-600 sm:text-base">
               I invest in structured, hands-on learning to stay current with
               rapidly evolving AI tools—especially LLM ecosystems and
               production-grade workflows.
@@ -109,7 +109,7 @@ export const CertificatesSection = ({ id = 'certificates' }) => {
                   {/* Badge & Date row */}
                   <div className="flex flex-wrap items-center gap-2">
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-[#2EC866]/40 bg-[#2EC866]/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-800">
-                      <SiHackerrank className="h-3.5 w-3.5 text-[#2EC866]" />
+                      <BrandIcon name="HackerRank" className="h-3.5 w-3.5" />
                       HackerRank Certified
                     </span>
                     <span className="inline-flex items-center gap-1 rounded-full border border-[var(--matcha-200)] bg-[var(--matcha-100)] px-2.5 py-0.5 text-xs font-semibold text-[var(--matcha-900)]">
@@ -190,13 +190,13 @@ export const CertificatesSection = ({ id = 'certificates' }) => {
                     {/* Hover overlay hint */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center rounded-none bg-black/45 opacity-0 backdrop-blur-[0.5px] transition-opacity duration-200 group-hover/thumb:opacity-100">
                       <Maximize2 className="h-5 w-5 text-white drop-shadow mb-0.5" />
-                      <span className="text-[11px] font-semibold text-white drop-shadow">
+                      <span className="text-xs font-semibold text-white drop-shadow">
                         Click to enlarge
                       </span>
                     </div>
 
                     {/* Small tag badge */}
-                    <div className="absolute bottom-1.5 right-1.5 flex items-center gap-1 rounded bg-black/70 px-1.5 py-0.5 text-[9px] font-medium text-white transition-opacity group-hover/thumb:opacity-0">
+                    <div className="absolute bottom-1.5 right-1.5 flex items-center gap-1 rounded bg-black/70 px-1.5 py-0.5 text-xs font-medium text-white transition-opacity group-hover/thumb:opacity-0">
                       <Maximize2 className="h-2.5 w-2.5" /> Preview
                     </div>
                   </div>
@@ -255,7 +255,7 @@ export const CertificatesSection = ({ id = 'certificates' }) => {
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-[var(--matcha-200)] pb-3">
               <div className="flex items-center gap-3">
                 <div className="rounded-none bg-[#2EC866]/15 p-2 text-[#2EC866]">
-                  <SiHackerrank className="h-5 w-5" />
+                  <BrandIcon name="HackerRank" className="h-5 w-5" />
                 </div>
                 <div>
                   <h3 className="text-base font-bold text-gray-900 sm:text-lg">
