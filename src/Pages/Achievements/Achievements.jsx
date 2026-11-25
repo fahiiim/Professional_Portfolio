@@ -40,7 +40,7 @@ export const AchievementsSection = ({ id = 'achievements' }) => {
       <div className="mx-auto max-w-6xl px-4 lg:px-8">
         <div className="space-y-12">
           <div className="space-y-4">
-            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-gray-600">
+            <p className="eyebrow">
               Leadership & Recognition
             </p>
             <h2 className="max-w-3xl text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
