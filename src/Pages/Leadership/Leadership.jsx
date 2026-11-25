@@ -50,13 +50,13 @@ export const LeadershipSection = ({ id = 'leadership' }) => {
         <div className="space-y-12">
           {/* Header */}
           <div className="space-y-4">
-            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-gray-600">
+            <p className="eyebrow">
               Leadership & Community
             </p>
             <h2 className="max-w-3xl text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
               Building communities around technology & problem-solving
             </h2>
-            <p className="max-w-2xl text-sm text-gray-600 sm:text-[15px]">
+            <p className="max-w-2xl text-sm text-gray-600 sm:text-base">
               I enjoy creating spaces where students and practitioners can
               collaborate, experiment, and ship impactful projects through
               clubs, events, and competitions.
