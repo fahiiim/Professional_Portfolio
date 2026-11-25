@@ -1,91 +1,82 @@
-import React, { useState } from 'react';
-import { NavLink } from 'react-router';
-import logo from '../assets/logo.svg';
+import { useEffect, useRef, useState } from 'react';
+import { NavLink, useLocation } from 'react-router';
+import { ChevronDown, Menu, X } from 'lucide-react';
 
-const navItems = [
+const primaryItems = [
   { label: 'Home', to: '/' },
   { label: 'About', to: '/about' },
-  { label: 'Education', to: '/education' },
   { label: 'Experience', to: '/experience' },
-  { label: 'Skills', to: '/skills' },
   { label: 'Projects', to: '/projects' },
-  { label: 'Open Source Contribution', to: '/open-source' },
+  { label: 'Open Source', to: '/open-source' },
+];
+const moreItems = [
+  { label: 'Education', to: '/education' },
+  { label: 'Skills & Toolkit', to: '/skills' },
   { label: 'Recognition', to: '/achievements' },
   { label: 'Certificates', to: '/certificates' },
-  { label: 'Contact', to: '/contact' },
 ];
 
 const Navbar = () => {
   const [open, setOpen] = useState(false);
+  const moreRef = useRef(null);
+  const toggleRef = useRef(null);
+  const { pathname } = useLocation();
 
-  const linkBase = 'relative cursor-pointer whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-all duration-300';
+  useEffect(() => {
+    const closeMenus = (event) => {
+      if (event.type === 'keydown' && event.key !== 'Escape') return;
+      const moreWasOpen = moreRef.current?.open;
+      if (event.type === 'keydown' || !moreRef.current?.contains(event.target)) {
+        if (moreRef.current) moreRef.current.open = false;
+      }
+      if (event.type === 'keydown') {
+        if (open) {
+          setOpen(false);
+          toggleRef.current?.focus();
+        } else if (moreWasOpen) {
+          moreRef.current.querySelector('summary')?.focus();
+        }
+      }
+    };
+    document.addEventListener('pointerdown', closeMenus);
+    document.addEventListener('keydown', closeMenus);
+    return () => {
+      document.removeEventListener('pointerdown', closeMenus);
+      document.removeEventListener('keydown', closeMenus);
+    };
+  }, [open]);
+
+  const closeMenus = () => {
+    setOpen(false);
+    if (moreRef.current) moreRef.current.open = false;
+  };
 
   return (
-    <nav className="sticky top-0 z-50 bg-[var(--matcha-50)]/95 backdrop-blur border-b border-[var(--matcha-200)] shadow-sm">
-      <div className="mx-auto max-w-7xl px-4 py-4">
-        
-        {/* Desktop Nav - Logo left, Nav centered */}
-        <div className="hidden lg:flex items-center justify-between">
-          <NavLink to="/" className="flex items-center">
-            <img src={logo} alt="Logo" className="h-12 w-12 text-white filter brightness-0 invert" />
-          </NavLink>
-          <div className="flex items-center gap-8">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                className={({ isActive }) =>
-                  `${linkBase} ${isActive ? 'bg-[var(--matcha-100)] text-[var(--matcha-800)] shadow-sm' : 'text-gray-600 hover:bg-[var(--matcha-100)] hover:text-[var(--matcha-800)] hover:shadow-sm'}`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </div>
-          <div className="h-12 w-12"></div> {/* Spacer for balance */}
-        </div>
-
-        {/* Mobile Nav - Logo left, Toggle right */}
-        <div className="lg:hidden flex items-center justify-between">
-          <NavLink to="/" className="flex items-center">
-            <img src={logo} alt="Logo" className="h-10 w-10 filter brightness-0 invert" />
-          </NavLink>
-          <button
-            className="h-10 w-10 rounded-md flex items-center justify-center hover:bg-gray-100 transition"
-            onClick={() => setOpen(!open)}
-          >
-            <div className="space-y-1.5">
-              <span className={`block h-0.5 w-5 bg-gray-700 transition ${open ? 'rotate-45 translate-y-2' : ''}`} />
-              <span className={`block h-0.5 w-5 bg-gray-700 transition ${open ? 'opacity-0' : ''}`} />
-              <span className={`block h-0.5 w-5 bg-gray-700 transition ${open ? '-rotate-45 -translate-y-2' : ''}`} />
+    <nav className="site-nav" aria-label="Main navigation">
+      <div className="nav-inner">
+        <NavLink to="/" className="site-brand" onClick={closeMenus} aria-label="Fahim Sarker, home">
+          <span className="brand-monogram" aria-hidden="true">fs.</span>
+          <span className="brand-name">Fahim Sarker<span className="brand-caption">AI Engineer & Developer</span></span>
+        </NavLink>
+        <div className="desktop-nav">
+          {primaryItems.map((item) => <NavLink key={item.to} to={item.to} end className="nav-link" onClick={closeMenus}>{item.label}</NavLink>)}
+          <details className="nav-more" ref={moreRef}>
+            <summary className="nav-link" style={moreItems.some((item) => item.to === pathname) ? { color: 'var(--ink)' } : undefined}>
+              More <ChevronDown size={13} aria-hidden="true" />
+            </summary>
+            <div className="nav-dropdown">
+              {moreItems.map((item) => <NavLink key={item.to} to={item.to} className="nav-link" onClick={closeMenus}>{item.label}</NavLink>)}
             </div>
-          </button>
+          </details>
         </div>
+        <NavLink to="/contact" className="classic-button classic-button--primary nav-contact" onClick={closeMenus}>Let’s talk</NavLink>
+        <button ref={toggleRef} type="button" className="mobile-toggle" aria-expanded={open} aria-controls="mobile-navigation" aria-label={open ? 'Close navigation' : 'Open navigation'} onClick={() => setOpen(!open)}>
+          {open ? <X size={21} /> : <Menu size={21} />}
+        </button>
       </div>
-
-      {/* Mobile Menu */}
-      {open && (
-        <div className="lg:hidden bg-[var(--matcha-50)]/95 border-t border-[var(--matcha-200)] px-4 pb-4 pt-3 absolute w-full left-0 top-full z-40 shadow-md">
-          <ul className="flex flex-col gap-1">
-            {navItems.map((item) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                onClick={() => setOpen(false)}
-                className={({ isActive }) =>
-                  `block rounded-md px-4 py-3 text-sm transition-all duration-200 ${
-                    isActive
-                      ? 'bg-[var(--matcha-100)] text-[var(--matcha-800)]'
-                      : 'text-gray-600 hover:bg-[var(--matcha-50)] hover:text-[var(--matcha-800)]'
-                  }`
-                }
-              >
-                {item.label}
-              </NavLink>
-            ))}
-          </ul>
-        </div>
-      )}
+      {open && <div className="mobile-nav" id="mobile-navigation">
+        {[...primaryItems, ...moreItems, { label: 'Contact', to: '/contact' }].map((item) => <NavLink key={item.to} to={item.to} end className="nav-link" onClick={closeMenus}>{item.label}</NavLink>)}
+      </div>}
     </nav>
   );
 };
