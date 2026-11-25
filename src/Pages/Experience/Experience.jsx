@@ -169,7 +169,7 @@ export const ExperienceSection = ({ id = 'experience' }) => {
             {/* CARD 1: Sparktech Agency */}
             <div className="portfolio-card relative overflow-hidden rounded-none border p-6 transition-all duration-300 hover:shadow-lg sm:p-8">
               {/* Top Accent Gradient Bar */}
-              <div className="absolute left-0 top-0 h-1.5 w-full bg-gradient-to-r from-[var(--matcha-500)] via-[var(--matcha-400)] to-[var(--matcha-200)]" />
+
 
               {/* Company Header */}
               <div className="flex flex-col gap-4 border-b border-[var(--matcha-200)] pb-6 sm:flex-row sm:items-center sm:justify-between">
@@ -297,7 +297,7 @@ export const ExperienceSection = ({ id = 'experience' }) => {
             {/* CARD 2: GUB Mars Rover Team */}
             <div className="portfolio-card relative overflow-hidden rounded-none border p-6 transition-all duration-300 hover:shadow-lg sm:p-8">
               {/* Top Accent Gradient Bar */}
-              <div className="absolute left-0 top-0 h-1.5 w-full bg-gradient-to-r from-amber-600 via-[var(--matcha-500)] to-[var(--matcha-300)]" />
+
 
               {/* Organization Header */}
               <div className="flex flex-col gap-4 border-b border-[var(--matcha-200)] pb-6 sm:flex-row sm:items-center sm:justify-between">
