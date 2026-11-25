@@ -1,11 +1,8 @@
-import React from 'react';
 import {
-  Bot,
   BrainCircuit,
   ChartNoAxesCombined,
   Cloud,
   Code2,
-  Database,
   Eye,
   Server,
   Workflow,
@@ -91,159 +88,41 @@ const genAiSkills = [
   'Text Classification',
 ];
 
-export const SkillsSection = ({ id = 'skills' }) => {
-  return (
-    <section
-      id={id}
-      className="border-b border-emerald-900/10 bg-[#f7f8f2]
-        py-16 text-[#183b32] sm:py-20 lg:py-24"
-    >
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
-
-        {/* Section heading */}
-        <div className="mb-10 max-w-3xl sm:mb-12">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="h-px w-8 bg-emerald-700" />
-            <p className="text-xs font-semibold uppercase
-              tracking-[0.24em] text-emerald-800">
-              Skills & Toolkit
-            </p>
+export const SkillsSection = ({ id = 'skills' }) => (
+  <section id={id} className="border-b border-[var(--rule)] bg-[var(--paper)] py-20">
+    <div>
+      <header className="mb-12 max-w-3xl space-y-5">
+        <p className="eyebrow">Skills & toolkit</p>
+        <h2>Engineering across the AI stack.</h2>
+        <p className="text-base leading-8 text-gray-600">From model experimentation to dependable production systems. My toolkit spans AI engineering, backend development, intelligent automation, and deployment.</p>
+      </header>
+      <div className="skills-feature mb-6 bg-[var(--ink)] p-7 sm:p-9">
+        <div className="mb-6 flex items-center justify-between gap-4">
+          <div>
+            <p className="mb-3 text-xs tracking-widest text-[#c4cfbf] uppercase">Core specialization</p>
+            <h3 className="text-2xl">Generative AI & Intelligent Systems</h3>
           </div>
-
-          <h2 className="text-3xl font-semibold tracking-tight
-            text-[#183b32] sm:text-4xl lg:text-5xl">
-            Engineering across the AI stack.
-          </h2>
-
-          <p className="mt-4 max-w-2xl text-sm leading-7
-            text-[#63766c] sm:text-base">
-            From model experimentation to reliable, production-ready
-            systems. My toolkit spans AI engineering, backend
-            development, intelligent automation, and deployment.
-          </p>
+          <BrainCircuit className="h-8 w-8 shrink-0 text-[#c4cfbf]" strokeWidth={1.25} aria-hidden="true" />
         </div>
-
-        {/* Featured GenAI panel (Roundness 0) */}
-        <div className="relative mb-5 overflow-hidden rounded-none
-          bg-[#183b32] p-6 text-[#f7f8f2] shadow-sm
-          sm:p-8">
-
-          <div className="pointer-events-none absolute -right-12
-            -top-16 h-48 w-48 rounded-full border
-            border-white/10 sm:h-64 sm:w-64" />
-
-          <div className="relative">
-            <div className="mb-5 flex items-center justify-between gap-4">
-              <div>
-                <p className="mb-2 text-[10px] font-semibold
-                  uppercase tracking-[0.2em] text-emerald-200/80">
-                  Core specialization
-                </p>
-
-                <h3
-                  className="!text-[#f7f8f2] text-xl font-semibold sm:text-2xl"
-                  style={{ color: '#f7f8f2' }}
-                >
-                  Generative AI & Intelligent Systems
-                </h3>
-              </div>
-
-              <BrainCircuit
-                aria-hidden="true"
-                className="h-7 w-7 shrink-0 text-emerald-200"
-                strokeWidth={1.5}
-              />
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {genAiSkills.map((skill) => (
-                <span
-                  key={skill}
-                  className="rounded-md border border-white/15
-                    bg-white/[0.07] px-3 py-2 text-xs font-medium
-                    text-[#f2f6ed] transition-colors
-                    hover:border-emerald-200/50
-                    hover:bg-white/[0.13]"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-          </div>
+        <div className="flex flex-wrap gap-2">
+          {genAiSkills.map((skill) => <span key={skill} className="rounded-sm border border-white/20 bg-white/5 px-3 py-2 text-sm text-[#edf2e9]">{skill}</span>)}
         </div>
-
-        {/* Supporting skill groups (Roundness 0) */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {skillGroups.map((group) => {
-            const Icon = group.icon;
-
-            return (
-              <article
-                key={group.title}
-                className="group rounded-none border
-                  border-[#dce5d9] bg-white/70 p-5
-                  transition-all duration-200
-                  hover:border-[#a8c4ae]
-                  hover:bg-white hover:shadow-md
-                  sm:p-6"
-              >
-                <div className="mb-5 flex items-start
-                  justify-between gap-4">
-                  <h3 className="text-base font-semibold
-                    tracking-tight text-[#244b3d] sm:text-lg">
-                    {group.title}
-                  </h3>
-
-                  <div className="flex h-9 w-9 shrink-0
-                    items-center justify-center rounded-none
-                    bg-[#eaf1e7] text-[#315c49]
-                    transition-colors group-hover:bg-[#dcebd9]">
-                    <Icon
-                      aria-hidden="true"
-                      className="h-[18px] w-[18px]"
-                      strokeWidth={1.7}
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="inline-flex items-center
-                        rounded-md border border-[#e0e8dd]
-                        bg-[#edf2e9] px-2.5 py-1.5
-                        text-xs font-medium text-[#365447]
-                        transition-colors
-                        hover:border-[#b6cfb8]
-                        hover:bg-[#e1ecdc]"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            );
-          })}
-        </div>
-
-        {/* Closing note */}
-        <div className="mt-8 flex items-center gap-3
-          border-t border-[#dce5d9] pt-5">
-          <Bot
-            aria-hidden="true"
-            className="h-5 w-5 shrink-0 text-emerald-800"
-            strokeWidth={1.6}
-          />
-          <p className="text-xs leading-6 text-[#63766c] sm:text-sm">
-            Focused on building practical AI products, robust APIs,
-            and maintainable production systems.
-          </p>
-        </div>
-
       </div>
-    </section>
-  );
-};
+      <div className="grid gap-6 sm:grid-cols-2">
+        {skillGroups.map(({ title, icon: Icon, skills }) => (
+          <article className="portfolio-card skills-group p-7" key={title}>
+            <div className="mb-6 flex items-start justify-between gap-5">
+              <h3>{title}</h3>
+              <Icon className="h-5 w-5 shrink-0 text-[var(--matcha-600)]" strokeWidth={1.5} aria-hidden="true" />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {skills.map((skill) => <span className="skill-tag" key={skill}>{skill}</span>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default SkillsSection;
