@@ -10,7 +10,7 @@ export const EducationSection = ({ id = 'education' }) => {
         <div className="space-y-10">
           {/* Header */}
           <div className="space-y-4">
-            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-gray-600">
+            <p className="eyebrow">
               Education
             </p>
             <h2 className="max-w-2xl text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
